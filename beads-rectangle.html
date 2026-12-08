@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kenang - Beads (Rectangle)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.2" cy="6.8" r="1.1"/></symbol>
+  <symbol id="tt" viewBox="0 0 24 24"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.6 2 4.3 4.8 4.5"/></symbol>
+  <symbol id="th" viewBox="0 0 24 24"><path d="M17.5 9.5C16.7 6.3 14.6 4.5 12 4.5c-3.4 0-5.5 2.6-5.5 7.5s2.1 7.5 5.6 7.5c2.6 0 4.4-1.4 4.4-3.6 0-2.3-2.1-3.3-4.5-3.3-1.8 0-2.9.8-2.9 2 0 1.1 1 1.8 2.3 1.8 2.3 0 3.4-1.7 3.4-4.7 0-1.9-1.3-3-3.1-3"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.4 18.9z"/><path d="M9 8.5c.3 3 2.5 5.2 5.8 6.2l1.2-1.4-2-1-.8.8c-1-.4-1.9-1.2-2.3-2.2l.8-.8-1-2z"/></symbol>
+</svg>
+<div class="page">
+
+  <!-- Bar hijau (kekal di atas semasa scroll) -->
+  <header class="topbar">
+    <a href="index.html"><img class="logo" src="images/logo.png" alt="Kenang"></a>
+  </header>
+
+  <!-- Tajuk + gambar keychain -->
+  <section class="p-title">
+    <h1>Photo Keychain<br>( Rectangle )</h1>
+    <span class="frame port"><img class="photo fit" src="images/keychain-rectangle.png" alt="Rectangle"><img class="rim" src="images/frame-port.png" alt=""></span>
+  </section>
+
+  <!-- Beads (tekan gambar untuk zoom) -->
+  <section class="beads laced">
+    <h2>Beads</h2>
+    <div class="grid">
+      <span class="frame port" data-zoom="images/b1.png"><img class="photo" src="images/b1.png" alt="Beads 1"><img class="rim" src="images/frame-port.png" alt=""></span>
+      <span class="frame port" data-zoom="images/b2.png"><img class="photo" src="images/b2.png" alt="Beads 2"><img class="rim" src="images/frame-port.png" alt=""></span>
+      <span class="frame port" data-zoom="images/b3.png"><img class="photo" src="images/b3.png" alt="Beads 3"><img class="rim" src="images/frame-port.png" alt=""></span>
+      <span class="frame port" data-zoom="images/b4.png"><img class="photo" src="images/b4.png" alt="Beads 4"><img class="rim" src="images/frame-port.png" alt=""></span>
+    </div>
+  </section>
+
+  <!-- Gambar contoh keychain -->
+  <div class="shot"><img src="images/key1.png" alt="Contoh keychain Rectangle"></div>
+
+  <!-- About Us (link diambil dari js/config.js) -->
+  <footer class="footer about">
+    <h3>ABOUT US</h3>
+    <div class="pills">
+      <a class="pill" data-link="instagram" href="#"><svg class="i"><use href="#ig"/></svg> @kenangoffcial</a>
+      <a class="pill" data-link="tiktok" href="#"><svg class="i"><use href="#tt"/></svg> @kenang.official1</a>
+      <a class="pill" data-link="whatsapp" href="#"><svg class="i"><use href="#wa"/></svg> CLICK HERE TO ORDER</a>
+    </div>
+    <a href="index.html"><img class="logo" src="images/logo.png" alt="Kenang"></a>
+  </footer>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* ==========================================================
+   KENANG - style.css
+   Design asas skrin telefon 393px.
+   Semua saiz guna "calc(N * var(--u))" supaya skala sama
+   pada semua telefon (maksimum lebar 430px).
+   ========================================================== */
+
+/* ---------- 1. Asas ---------- */
+:root {
+  --u: calc(min(100vw, 430px) / 393);
+  --maroon: #35000f;
+  --cream:  #ede9d0;
+  --paper:  #f4ead0;
+  --olive:  #6b7a2f;
+  --brown:  #432d26;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2a2a2a; color: var(--maroon);
+       font-family: "DM Serif Display", "Playfair Display", Georgia, serif; }
+a   { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.page { position: relative; width: min(100vw, 430px); margin: 0 auto; background: var(--cream); }
+
+/* Ikon SVG (guna <symbol> di bahagian atas setiap page) */
+.i { width: 100%; height: 100%; fill: none; stroke: var(--paper);
+     stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.i .dot { fill: var(--paper); stroke: none; }
+
+
+/* ---------- 2. Bar hijau di atas (sticky) ---------- */
+.topbar { position: sticky; top: 0; z-index: 50; height: calc(84 * var(--u));
+          overflow: hidden; background: var(--olive); }
+.topbar::before, .topbar::after,
+.footer::before, .footer::after {
+  content: ""; position: absolute; top: 0; width: 50%; height: 100%;
+  background: url(../images/backhijau.png) center bottom / cover;
+}
+.topbar::before, .footer::before { left: 0; }
+.topbar::after,  .footer::after  { right: 0; transform: scaleX(-1); }   /* bunga sebelah kanan */
+.topbar .logo { position: absolute; z-index: 3; left: calc(4 * var(--u));
+                top: calc(26 * var(--u)); width: calc(122 * var(--u)); }
+
+
+/* ---------- 3. Hero slideshow (main page) ---------- */
+.hero { position: relative; height: calc(194 * var(--u)); overflow: hidden; background: #222; }
+.hero-track { display: flex; height: 100%; }
+.hero-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; }
+
+.tagline { position: absolute; z-index: 5; top: calc(10 * var(--u)); left: 0; right: 0;
+           text-align: center; color: #fff; pointer-events: none;
+           font: calc(19 * var(--u)) "Caveat Brush", "Caveat", "Comic Sans MS", cursive;
+           text-shadow: 0 1px 4px rgba(0, 0, 0, .55); }
+
+.hero-dots { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(8 * var(--u));
+             display: flex; justify-content: center; gap: calc(7 * var(--u)); }
+.hero-dots button { width: calc(8 * var(--u)); height: calc(8 * var(--u)); padding: 0;
+                    border: 0; border-radius: 50%; background: rgba(255, 255, 255, .5); }
+.hero-dots button.on { background: #fff; }
+
+
+/* ---------- 4. Bingkai lace (guna gambar frame-*.png) ---------- */
+.frame { position: relative; display: block; }
+.frame .photo { position: absolute; object-fit: cover; background: var(--paper); }
+.frame .rim   { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.frame.land { aspect-ratio: 860 / 580; }
+.frame.land .photo { left: 14.07%; top: 24.66%; width: 69.9%; height: 62.4%; }
+
+.frame.port { aspect-ratio: 620 / 940; }
+.frame.port .photo { left: 12.26%; top: 17.23%; width: 71.3%; height: 67.45%; }
+
+/* Gambar keychain dalam bingkai: ditengahkan, tidak dipotong */
+.frame .photo.fit { object-fit: contain; padding: 4% 6%; }
+
+
+/* ---------- 5. Lace tepi kiri & kanan ---------- */
+.laced { position: relative; overflow: hidden; }
+.laced::before, .laced::after {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: 2; pointer-events: none;
+  width: calc(56 * var(--u));
+  background: url(../images/lace-side.png) left top / 100% auto repeat-y;
+}
+.laced::before { left: 0; }
+.laced::after  { right: 0; transform: scaleX(-1); }
+
+/* Lace pemisah antara bahagian (menindih bahagian di bawahnya) */
+.lace-band { position: relative; z-index: 3; height: calc(37 * var(--u)); margin-bottom: calc(-37 * var(--u));
+             background: url(../images/lace-top.png) center top / 100% auto no-repeat; }
+
+
+/* ---------- 6. Main page ---------- */
+.section-title { height: calc(52 * var(--u)); padding-top: calc(12 * var(--u));
+                 text-align: center; font-size: calc(26 * var(--u)); }
+
+/* Our Services */
+.services { padding: calc(34 * var(--u)) 0 calc(20 * var(--u));
+            background: var(--brown) url(../images/backdot.png) top center / 100% auto repeat-y; }
+.card { position: relative; z-index: 3; display: block; width: calc(250 * var(--u));
+        margin: 0 auto calc(22 * var(--u)); text-align: center; }
+.card-name { display: block; margin-top: calc(8 * var(--u)); color: var(--paper);
+             font-size: calc(15 * var(--u)); font-weight: 700; letter-spacing: .3px; }
+
+/* Photo Keychain */
+.keychains { padding: calc(67 * var(--u)) 0 calc(28 * var(--u)); background: var(--cream); }
+.keychains h2 { margin-bottom: calc(10 * var(--u)); padding-left: calc(17 * var(--u));
+                font-size: calc(27 * var(--u)); }
+.kc { display: block; width: calc(212 * var(--u)); margin: 0 auto calc(22 * var(--u)); text-align: center; }
+.kc-img { height: calc(260 * var(--u)); width: 100%; object-fit: contain; }   /* semua saiz sama, tidak senget */
+.kc-name { display: block; margin-top: calc(6 * var(--u)); font-size: calc(22 * var(--u)); font-weight: 700; }
+
+
+/* ---------- 7. Footer hijau (More Info / About Us) ---------- */
+.footer { position: relative; overflow: hidden; background: var(--olive);
+          text-align: center; color: var(--paper); }
+.footer > * { position: relative; z-index: 2; }
+.footer .logo { width: calc(112 * var(--u)); margin: 0 auto; }
+
+.footer-main { padding: calc(53 * var(--u)) 0 calc(18 * var(--u)); }
+.bar { display: flex; justify-content: center; align-items: center; gap: calc(14 * var(--u));
+       width: calc(296 * var(--u)); margin: calc(10 * var(--u)) auto 0; padding: calc(9 * var(--u)) 0;
+       background: var(--maroon); border-radius: calc(4 * var(--u));
+       font: calc(12.5 * var(--u)) Georgia, serif; }
+.socials { display: flex; justify-content: space-evenly; align-items: center;
+           width: calc(198 * var(--u)); margin: calc(6 * var(--u)) auto 0; padding: calc(12 * var(--u)) 0;
+           background: var(--maroon); border-radius: calc(4 * var(--u)); }
+.socials a { display: block; width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+
+
+/* ---------- 8. Page Beads ---------- */
+/* Bar tajuk maroon */
+.p-title { position: relative; display: flex; align-items: center; height: calc(288 * var(--u)); background: var(--maroon); }
+.p-title h1 { width: calc(210 * var(--u)); padding-left: calc(24 * var(--u));
+              color: var(--paper); font-size: calc(19.5 * var(--u)); line-height: 1.28; }
+.p-title .frame { position: absolute; right: calc(26 * var(--u)); top: 50%;
+                  width: calc(106 * var(--u)); transform: translateY(-50%); }
+
+/* Bahagian hijau + grid beads */
+.beads { position: relative; padding: calc(48 * var(--u)) 0 calc(50 * var(--u));
+         background: var(--olive) url(../images/green-texture.png) top left / calc(308 * var(--u)) auto repeat; }
+.beads h2 { position: relative; z-index: 3; margin-bottom: calc(12 * var(--u));
+            text-align: center; font-size: calc(52 * var(--u)); }
+.grid { position: relative; z-index: 3; display: grid; justify-content: center;
+        grid-template-columns: repeat(2, calc(128 * var(--u))); column-gap: calc(52 * var(--u)); }
+.grid .frame { width: 100%; margin-bottom: calc(32 * var(--u)); cursor: zoom-in; }
+.grid .frame:nth-child(even)  { margin-top: calc(8 * var(--u)); }    /* kolum kanan sedikit turun */
+.grid .frame:nth-child(n + 3) { margin-top: calc(60 * var(--u)); }   /* baris kedua */
+.grid .frame:nth-child(4)     { margin-top: calc(68 * var(--u)); }
+
+/* Gambar contoh keychain di bawah */
+.shot { height: calc(184 * var(--u)); overflow: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* About Us */
+.about { padding: calc(22 * var(--u)) 0 calc(14 * var(--u)); }
+.about h3 { margin-bottom: calc(8 * var(--u)); font-size: calc(21 * var(--u)); font-weight: 400; letter-spacing: .8px; }
+.pills { display: flex; justify-content: center; gap: calc(5 * var(--u)); padding: 0 calc(6 * var(--u)); }
+.pill { display: flex; align-items: center; justify-content: center; gap: calc(4 * var(--u)); flex: 0 0 auto;
+        padding: calc(7 * var(--u)); background: var(--maroon); border-radius: calc(4 * var(--u));
+        font: calc(8 * var(--u)) Georgia, serif; white-space: nowrap; }
+.pill .i { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+.about .logo { width: calc(110 * var(--u)); margin-top: calc(12 * var(--u)); }
+
+
+/* ---------- 9. Zoom gambar ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+            padding: 16px; background: rgba(0, 0, 0, .88); }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 90vh; border-radius: 6px; }
+.lightbox button { position: absolute; top: 10px; right: 16px; border: 0; background: none;
+                   color: #fff; font-size: 36px; line-height: 1; }
